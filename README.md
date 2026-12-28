@@ -4,6 +4,8 @@ Developed by Chamidu Rathnayake, [HelaCode](https://helacode.lk/). Support: supp
 
 Splits long 16:9 videos into 9:16 clips, adds top and bottom images and part numbers, renders them in batches and publishes them through official platform APIs. Everything runs on this PC.
 
+![The ClipNest editor with a second video in the corner of a 9:16 clip](docs/screenshots/editor.png)
+
 ## Install
 
 Download `ClipNest-Setup-1.4.0.exe` from the Releases page, run it and choose a folder. FFmpeg is included.
@@ -15,6 +17,16 @@ The installer is not code-signed, so Windows SmartScreen may show "Windows prote
 **If 1.0.0 is installed, do not uninstall it from Windows.** Its uninstaller deletes everything in the folder it was installed to, including files that are not part of ClipNest. Run the 1.4.0 installer instead: it removes only ClipNest's own files. From 1.1.0 on, uninstalling is safe too.
 
 Projects, settings and encrypted sign-ins are stored in `%LOCALAPPDATA%\ClipNest`. Uninstalling keeps that folder. Delete it yourself to remove everything.
+
+## Screenshots
+
+| Design | Subtitles |
+|---|---|
+| ![Images and part number around the video](docs/screenshots/design.png) | ![Subtitles on the picture and in the list](docs/screenshots/subtitles.png) |
+| **Songs** | **Render Queue** |
+| ![Songs found in a video, one selected for deleting](docs/screenshots/songs.png) | ![Four clips being exported](docs/screenshots/queue.png) |
+
+The video in these pictures was drawn for them.
 
 ## Use
 
