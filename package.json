@@ -1,0 +1,40 @@
+{
+  "name": "clipnest",
+  "productName": "ClipNest",
+  "version": "1.4.0",
+  "description": "Split long videos, design vertical clips, batch-render with NVIDIA acceleration and publish through official APIs.",
+  "author": "HelaCode",
+  "license": "GPL-3.0-or-later",
+  "private": true,
+  "main": "dist/main/index.cjs",
+  "scripts": {
+    "prepare:ffmpeg": "node scripts/prepare-ffmpeg.mjs",
+    "icon": "electron scripts/make-icon.mjs",
+    "typecheck": "tsc --noEmit",
+    "build": "node scripts/build.mjs",
+    "start": "npm run build && electron .",
+    "test": "vitest run",
+    "test:e2e": "npm run build && node tests/e2e/run.mjs",
+    "licenses": "node scripts/licenses.mjs",
+    "dist": "npm run typecheck && npm run build && npm run licenses && electron-builder --win --x64 --publish never"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "lucide-react": "^1.96.0",
+    "playwright-core": "^1.66.1",
+    "png-to-ico": "^3.0.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2",
+    "zod": "^4.6.7",
+    "zustand": "^5.1.1"
+  }
+}

@@ -1,0 +1,26 @@
+appId: com.helacode.clipnest
+productName: ClipNest
+copyright: Copyright © 2026 Chamidu Rathnayake
+directories: { output: release, buildResources: build }
+files: ["dist/**", "package.json", "!**/*.map", "!node_modules/**"]
+asar: true
+compression: normal
+afterPack: scripts/after-pack.mjs
+extraResources:
+  - { from: vendor/ffmpeg, to: ffmpeg }
+  - { from: LICENSE.txt, to: LICENSE.txt }
+  - { from: THIRD-PARTY-NOTICES.txt, to: THIRD-PARTY-NOTICES.txt }
+win:
+  icon: build/icon.ico
+  target: [{ target: nsis, arch: [x64] }, { target: portable, arch: [x64] }]
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: ClipNest
+  deleteAppDataOnUninstall: false
+  artifactName: ClipNest-Setup-${version}.${ext}
+portable: { artifactName: "ClipNest-Portable-${version}.${ext}" }
+electronLanguages: [en-US]
